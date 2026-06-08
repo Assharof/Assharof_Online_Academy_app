@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'style/auth.css' %}">
+
+<section class="auth-container">
+
+    <div class="auth-box">
+
+        <h2>Login</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter Email"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter Password"
+                required
+            >
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <div class="auth-links">
+
+            <a href="{% url 'password_reset' %}">
+                Forgot Password?
+            </a>
+
+            <a href="{% url 'register' %}">
+                Create Account
+            </a>
+
+        </div>
+
+        {% if error %}
+
+            <p class="error">
+                {{ error }}
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

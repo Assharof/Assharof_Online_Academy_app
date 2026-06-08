@@ -1,0 +1,91 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Assharof Academy{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'style/style.css' %}">
+    {% block extra_css %}{% endblock %}
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR (ONLY ONCE HERE) -->
+<nav class="navbar">
+
+    <a href="{% url 'home' %}">
+        <img src="{% static 'images/assharof AcAdemy.png' %}" class="logo" alt="logo">
+    </a>
+
+    <div class="nav-links" id="navLinks">
+
+        <i class="fa fa-window-close" onclick="hideMenu()"></i>
+
+        <ul>
+
+            <li><a href="{% url 'home' %}">HOME</a></li>
+
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'dashboard' %}">DASHBOARD</a></li>
+                <li><a href="{% url 'profile' %}">PROFILE</a></li>
+            {% endif %}
+
+            <li><a href="{% url 'contact' %}">CONTACT</a></li>
+            <li><a href="{% url 'contact' %}">CURICULUM</a></li>
+            <li><a href="{% url 'contact' %}">BLOG</a></li>
+
+            {% if user.is_authenticated %}
+
+                <li>
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="btn btn--nav">Logout</button>
+                    </form>
+                </li>
+
+            {% else %}
+
+                <li><a href="{% url 'login' %}" class="btn btn--nav">LOGIN</a></li>
+                <li><a href="{% url 'register' %}" class="btn btn--nav">SIGNUP</a></li>
+
+            {% endif %}
+
+        </ul>
+
+    </div>
+
+    <i class="fa fa-bars" onclick="showMenu()"></i>
+
+</nav>
+
+<!-- MESSAGES -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert-message">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<!-- PAGE CONTENT -->
+{% block content %}{% endblock %}
+
+<!-- JS -->
+<script>
+var navLinks = document.getElementById("navLinks");
+
+function showMenu() {
+    navLinks.style.right = "0";
+}
+
+function hideMenu() {
+    navLinks.style.right = "-200px";
+}
+</script>
+
+</body>
+</html>

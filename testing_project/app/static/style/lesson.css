@@ -1,0 +1,22 @@
+.lesson-page {
+
+    width: 90%;
+
+    max-width: 900px;
+
+    margin: 120px auto;
+}
+
+.lesson-page h1 {
+
+    margin-bottom: 30px;
+}
+
+.lesson-content {
+
+    margin-top: 30px;
+
+    line-height: 1.8;
+
+    font-size: 18px;
+}

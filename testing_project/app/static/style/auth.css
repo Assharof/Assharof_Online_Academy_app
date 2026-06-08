@@ -1,0 +1,36 @@
+.auth-container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.auth-box{
+    width:100%;
+    max-width:450px;
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.auth-box form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.auth-box input{
+    padding:14px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+.auth-box button{
+    padding:14px;
+    border:none;
+    background:#18438f;
+    color:white;
+    border-radius:6px;
+}

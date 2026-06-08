@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Register
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'style/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-container">
+
+    <div class="auth-box">
+
+        <h2>Create Account</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Register
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

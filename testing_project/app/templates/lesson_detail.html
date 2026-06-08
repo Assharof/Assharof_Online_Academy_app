@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{ lesson.title }}</h1>
+
+<a href="{{ lesson.youtube_link }}" target="_blank">
+    Watch Lesson
+</a>
+
+{% if lesson.document %}
+    <a href="{{ lesson.document.url }}">
+        Download Notes
+    </a>
+{% endif %}
+
+{% endblock %}

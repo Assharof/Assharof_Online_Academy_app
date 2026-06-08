@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'style/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <h1>
+        Welcome {{ request.user.first_name }}
+    </h1>
+
+    <div class="calendar-grid">
+
+        {% for class in daily_classes %}
+
+        <div class="calendar-card">
+
+            <h3>{{ class.day }}</h3>
+
+            <h4>{{ class.title }}</h4>
+
+            <a href="{% url 'lesson_detail' class.id %}">
+                Open Class
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

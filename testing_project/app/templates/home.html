@@ -1,0 +1,310 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Assharof Academy{% endblock %}
+
+{% block content %}
+    <!-- ✅ HERO SECTION -->
+   <section
+  class="header"
+  style="background-image:
+    linear-gradient(rgba(23, 45, 211, 0.5), rgba(16, 63, 181, 0.5)),
+    url('{% static "images/Hoor banner.png" %}')"
+>
+  <div class="text-box">
+    <h1 class="hero-title">
+      Learning Arabic With Confidence <br />
+      From Beginner to <span id="h1_span">Fluent</span>
+    </h1>
+
+    <h2 class="hero_h2">
+      Study Arabic online with experienced instructors who guide you step by
+      step. Whether learning for faith, travel, career growth, or personal
+      development, we make the journey practical and achievable.
+    </h2>
+
+    <div class="hero-buttons">
+        
+      <a href="{% url 'login' %}" class="hero-btn">Start Learning</a>
+
+      <a href="https://wa.link/89cmce" target="_blank" class="hero-btn">
+        Contact Us <i class="fa fa-whatsapp"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+    <!--learn section-->
+
+    <section class="learn">
+     <h2>{{ hero.title }}</h2>
+      <p>
+        Arabic is spoken by over 400 million people worldwide and holds deep
+        historical, cultural, and religious significance. Learning it opens
+        doors that go far beyond language.
+      </p>
+
+      <div class="row">
+        <div class="learn-col">
+          <h3>Deepen Religious Understanding</h3>
+          <p>
+            Learning Arabic allows you to engage with classical texts more
+            directly, helping you understand meanings with greater clarity and
+            depth
+          </p>
+        </div>
+
+        <div class="learn-col">
+          <h3>Expand Career Opportunities</h3>
+          <p>
+            Arabic is widely used in global business, diplomacy, education, and
+            nonprofit work. Knowing the language can make your profile more
+            competitive and open doors to roles that require cross-cultural
+            communication.
+          </p>
+        </div>
+
+        <div class="learn-col">
+          <h3>Arabic for Qur’an Understanding</h3>
+          <p>
+            Learn the basics of Arabic to understand Qur’anic vocabulary,
+            phrases, and meanings. This course strengthens comprehension and
+            enriches the recitation and memorization experience.
+          </p>
+        </div>
+
+        <div class="learn-col">
+          <h3>Connect Across Cultures</h3>
+          <p>
+            Language helps you understand people beyond surface level. Arabic
+            gives you access to rich traditions, literature, and authentic
+            conversations that translations often cannot fully capture.
+          </p>
+        </div>
+      </div>
+    </section>
+    <h1>{{ post.title }}</h1>
+
+<img src="{{ post.image.url }}" alt="">
+
+<p>{{ post.content }}</p>
+
+    <!--Programs section-->
+
+    <section class="programs">
+  <h2>Explore Our Arabic Programs</h2>
+
+  <div class="row">
+
+    {% for course in courses %}
+
+    <div class="programs-col">
+
+      <img src="{{ course.image.url }}" alt="{{ course.title }}">
+
+      <h3>{{ course.title }}</h3>
+
+      <p>{{ course.description }}</p>
+
+      <p>{{ course.teacher }}</p>
+
+    </div>
+
+    {% endfor %}
+
+  </div>
+</section>
+    <!--course section-->
+
+    <section class="course">
+      <h2 class="course_h2">Why Choose Assharof Online Academy?</h2>
+      <p class="course_p">
+        We are committed to creating a supportive and effective learning
+        environment where students feel guided, confident, and motivated at
+        every stage of their Arabic journey
+      </p>
+
+      <div class="row">
+        <div class="course-col">
+          <h3>Native and Certified Teachers</h3>
+          <p>
+            Learn from qualified instructors who are fluent in Arabic and
+            experienced in teaching non-native speakers. They understand common
+            learning challenges and provide clear explanations that make
+            progress easier and more natural
+          </p>
+        </div>
+
+        <div class="course-col">
+          <h3>Fair and Transparent Pricing</h3>
+          <p>
+            We believe quality education should remain accessible. Our pricing
+            is completely free, with no hidden costs, so you can focus fully on
+            learning without unnecessary stress.
+          </p>
+        </div>
+
+        <div class="course-col">
+          <h3>Balanced Live and Recorded Lessons</h3>
+          <p>
+            Enjoy the structure of live classes combined with the convenience of
+            recorded sessions. Attend in real time, ask questions, and revisit
+            lessons whenever you need extra review.
+          </p>
+        </div>
+
+        <div class="course-col">
+          <h3>Flexible Scheduling</h3>
+          <p>
+            Language helps you understand people beyond surface level. Arabic
+            gives you access to rich traditions, literature, and authentic
+            conversations that translations often cannot fully capture.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!--Testimonial section-->
+
+    <div class="testimonial-grid">
+
+  {% for testimonial in testimonials %}
+
+  <div class="testimonial-card">
+
+    <div class="testimonial-top">
+
+      <img src="{{ testimonial.image.url }}" alt="">
+
+      <div class="testimonial-info">
+
+        <h3>{{ testimonial.name }}</h3>
+
+        <small>{{ testimonial.role }}</small>
+
+      </div>
+
+    </div>
+
+    <p>{{ testimonial.message }}</p>
+
+  </div>
+
+  {% endfor %}
+
+</div>
+<section class="programs">
+
+  <h2>Meet Our Teachers</h2>
+
+  <div class="row">
+
+    {% for teacher in teachers %}
+
+    <div class="programs-col">
+
+      <img src="{{ teacher.image.url }}" alt="">
+
+      <h3>{{ teacher.name }}</h3>
+
+      <p>{{ teacher.qualification }}</p>
+
+      <p>{{ teacher.bio }}</p>
+
+    </div>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+    <!--CTA section-->
+
+    <section class="cta">
+      <h1>Our Learning Environment</h1>
+      <p>
+        Our learning environment is rooted in kindness, respect, and sincerity.
+        We believe students learn best when they feel safe, valued, and
+        spiritually supported.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="" class="hero-btn">Enroll Now</a>
+        <a href="" class="hero-btn">Learn More</a>
+      </div>
+    </section>
+
+    <!--About us-->
+
+    <section class="about-us">
+      <h4>About Us</h4>
+      <p>
+        We provide a supportive environment where students of all ages can
+        develop strong faith, good character, and a lifelong love for the
+        Qur’an. Our mission is to combine knowledge, spiritual growth, and moral
+        guidance to prepare learners for a meaningful and balanced Islamic life.
+      </p>
+      <div class="stars">
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-instagram"></i>
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-linkedin"></i>
+      </div>
+    </section>
+
+    <!--Footer-->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-about">
+          <h4>Hoor Wa Noor Quranic School</h4>
+          <p>
+            Committed to nurturing hearts and minds through quality Qur’anic and
+            Islamic education. We provide a safe, supportive, and inspiring
+            environment for students of all ages.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Courses</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact Us</h4>
+          <p>Address:Online</p>
+          <p>Phone: +234-9063394802</p>
+          <p>Email: <a href="mailto:info@example.com">info@example.com</a></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          Design by Assharof &copy; Assharof Online Academy. All Rights
+          Reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!--Javascript for toggle menu-->
+    <script>
+      var navLinks = document.getElementById("navLinks");
+
+      function showMenu() {
+        navLinks.style.right = "0";
+      }
+
+      function hideMenu() {
+        navLinks.style.right = "-200px";
+      }
+    </script>
+  </body>
+</html>
+{% endblock %}

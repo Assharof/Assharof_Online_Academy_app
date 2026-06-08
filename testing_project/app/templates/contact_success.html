@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Message Sent
+{% endblock %}
+
+{% block content %}
+
+<section class="success-page">
+
+    <div class="success-box">
+
+        <h1>
+            Message Sent Successfully
+        </h1>
+
+        <p>
+            Thank you for contacting us.
+            We will reply shortly.
+        </p>
+
+        <a href="{% url 'home' %}" class="hero-btn">
+            Back Home
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
